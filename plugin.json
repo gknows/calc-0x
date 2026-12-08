@@ -1,0 +1,33 @@
+{
+  "name": "calc0x",
+  "pluginName": "计算器0x",
+  "description": "在搜索框输入算式即得结果，支持幂、函数与十/十六/二进制显示",
+  "version": "1.1.0",
+  "logo": "logo.png",
+  "preload": "preload.js",
+  "features": [
+    {
+      "code": "calc",
+      "description": "在搜索框输入算式直接得到结果，回车复制",
+      "cmds": [
+        "calc",
+        "计算器0x",
+        "计算历史",
+        {
+          "type": "regex",
+          "label": "计算器",
+          "match": "/^(?=[\\s\\S]*(?:\\*\\*|[+\\-*\\/%^×÷]))\\s*[+-]?\\s*(?:(?:sqrt|cbrt|abs|sign|floor|ceil|round|trunc|sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|ln|log|log10|log2|exp|deg|rad|pow|mod|min|max)\\([^()]*\\)|(?:(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?|\\.\\d+)|pi|π|tau|e)|\\([^()]*\\))(?:\\s*(?:(?:\\*\\*|[+\\-*\\/%^×÷])\\s*)?[+-]?\\s*(?:(?:sqrt|cbrt|abs|sign|floor|ceil|round|trunc|sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|ln|log|log10|log2|exp|deg|rad|pow|mod|min|max)\\([^()]*\\)|(?:(?:0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+|\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?|\\.\\d+)|pi|π|tau|e)|\\([^()]*\\)))*\\s*$/",
+          "minLength": 3,
+          "maxLength": 1000
+        },
+        {
+          "type": "regex",
+          "label": "进制换算",
+          "match": "/^\\s*([+-]?0[xX][0-9a-fA-F]+|[+-]?0[bB][01]+|[+-]?0[oO][0-7]+)\\s*$/",
+          "minLength": 3,
+          "maxLength": 32
+        }
+      ]
+    }
+  ]
+}
